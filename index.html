@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambodia Nihongo Voice Check — カンボジア人スタッフのための日本語発音練習アプリ</title>
+<meta name="description" content="カンボジア人スタッフ向けの日本語発音練習デスクトップアプリ。日本語とクメール語を併記し、各文字にクメール文字の発音表記を付けて練習。ネイティブ音声のお手本を聞き、マイクで録音して波形と再生で自分の声を確認できます。GridJapan 制作。">
+<meta property="og:title" content="Cambodia Nihongo Voice Check">
+<meta property="og:description" content="カンボジア人スタッフのための日本語発音練習アプリ。クメール当て字・お手本の音声・録音と波形。">
+<meta property="og:image" content="https://gridjapan.github.io/cambodia-nihongo-voice-check/assets/screenshots/tango_record.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Khmer:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Friendly Education (surala.jp 参考・大人向けに調整) =====
+   丸ゴシック / 青・オレンジ・ピンクの3色は装飾のみ / 丸み・淡いパステル帯 /
+   ふわっとした幾何装飾は控えめ。数字は「収録数」の事実だけ大きくする。 */
+:root{
+  --bg:#fffdf7;
+  --ink:#33333b;
+  --ink-2:#6f6f79;
+  --blue:#1f9fd6;
+  --blue-d:#1787bc;
+  --orange:#f5a324;
+  --pink:#ef5f97;
+  --surf:#ffffff;
+  --band-y:#fff6df;
+  --band-b:#eaf6fc;
+  --band-p:#fdeef4;
+  --line:#ece4d4;
+  --rad:16px;
+  --rad-sm:12px;
+  --sh:0 10px 30px rgba(70,60,30,.08);
+  --sh-sm:0 4px 14px rgba(70,60,30,.07);
+  --hf:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;
+  --bf:"Noto Sans JP","M PLUS Rounded 1c",sans-serif;
+  --kf:"Noto Sans Khmer",sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+.grid>*, .menus>*, .feat>*, .steps>*, .chips>*{min-width:0;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--bf); font-size:17px; line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:var(--blue-d);}
+.km{font-family:var(--kf); font-weight:400;}
+.wrap{max-width:1080px; margin:0 auto; padding:0 26px;}
+
+/* ===== header ===== */
+header{position:sticky; top:0; z-index:50; background:rgba(255,253,247,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+.nav{max-width:1080px; margin:0 auto; padding:12px 26px; display:flex; align-items:center; gap:18px;}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-family:var(--hf); font-weight:800; font-size:19px; letter-spacing:.01em;}
+.brand .mk{display:inline-flex; gap:3px;}
+.brand .mk i{width:9px; height:18px; border-radius:4px; display:block;}
+.brand .mk i:nth-child(1){background:var(--blue);}
+.brand .mk i:nth-child(2){background:var(--orange);}
+.brand .mk i:nth-child(3){background:var(--pink);}
+.nav ul{margin:0 0 0 auto; padding:0; list-style:none; display:flex; gap:20px; align-items:center;}
+.nav a.n{font-family:var(--hf); font-weight:700; font-size:15px; text-decoration:none; color:var(--ink-2); padding:4px 2px; border-bottom:2px solid transparent;}
+.nav a.n:hover{color:var(--blue-d); border-bottom-color:var(--blue);}
+@media(max-width:820px){ .nav{flex-wrap:wrap; gap:8px 16px; padding:10px 20px;} .nav ul{margin-left:0; width:100%; gap:14px; overflow-x:auto;} .nav a.n{font-size:14px; white-space:nowrap;} .brand{font-size:17px;} }
+
+/* ===== section base ===== */
+section{padding:66px 0;}
+.lead-lbl{display:inline-flex; align-items:center; gap:8px; font-family:var(--hf); font-weight:700; font-size:14px; color:var(--blue-d); background:var(--band-b); padding:6px 14px; border-radius:999px; margin:0 0 16px;}
+.lead-lbl.o{color:#c9791a; background:#fdefd6;}
+.lead-lbl.p{color:#c94c7d; background:var(--band-p);}
+h2{font-family:var(--hf); font-weight:800; font-size:clamp(25px,4vw,32px); line-height:1.4; margin:0 0 14px; letter-spacing:.01em;}
+h2 .hl{background:linear-gradient(transparent 62%, #ffe08a 62%); padding:0 2px;}
+.sub{font-size:18px; color:var(--ink-2); line-height:1.85; margin:0 0 34px; max-width:64ch;}
+.note{font-size:15px; color:var(--ink-2); line-height:1.7;}
+
+/* ===== hero ===== */
+.hero{position:relative; overflow:hidden; background:
+  radial-gradient(circle at 12% 18%, #fff2cf 0, transparent 42%),
+  radial-gradient(circle at 88% 12%, #e7f5fc 0, transparent 40%),
+  var(--bg);}
+.hero::before,.hero::after{content:""; position:absolute; border-radius:50%; opacity:.5; pointer-events:none;}
+.hero::before{width:16px; height:16px; background:var(--orange); top:120px; left:8%;}
+.hero::after{width:22px; height:22px; border:4px solid var(--pink); background:transparent; bottom:70px; right:10%; opacity:.4;}
+.hero-in{display:grid; grid-template-columns:1.04fr .96fr; gap:46px; align-items:center; padding:64px 0 60px;}
+.hero h1{font-family:var(--hf); font-weight:800; font-size:clamp(27px,3.6vw,37px); line-height:1.32; margin:0 0 12px; letter-spacing:.005em;}
+.hero .app-title{font-size:15px; font-weight:700; color:var(--blue-d); font-family:var(--hf); letter-spacing:.04em; margin:0 0 14px; display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
+.hero .app-title .flag{font-size:17px;}
+.hero .bilingual{font-family:var(--hf); font-weight:800; font-size:clamp(22px,3vw,29px); color:var(--ink); margin:0 0 6px;}
+.hero .bilingual .km{font-weight:600; color:var(--pink); margin-right:8px;}
+.hero p.def{font-size:17.5px; line-height:1.9; color:#4a4a52; margin:14px 0 8px; max-width:52ch;}
+.hero p.extra{font-size:15.5px; color:var(--ink-2); margin:0 0 24px; max-width:52ch;}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px;}
+.chip{font-family:var(--hf); font-weight:700; font-size:13.5px; padding:7px 14px; border-radius:999px; background:var(--surf); border:1.5px solid var(--line); color:#55555d; display:inline-flex; align-items:center; gap:7px;}
+.chip .d{width:8px; height:8px; border-radius:50%;}
+.chip .b{background:var(--blue);} .chip .o{background:var(--orange);} .chip .p{background:var(--pink);}
+.cta{display:flex; gap:13px; flex-wrap:wrap;}
+.btn{font-family:var(--hf); font-weight:800; font-size:16px; text-decoration:none; padding:13px 26px; border-radius:999px; display:inline-flex; align-items:center; gap:8px; transition:transform .1s, box-shadow .1s;}
+.btn.pri{background:var(--blue); color:#fff; box-shadow:0 6px 16px rgba(31,159,214,.32);}
+.btn.pri:hover{transform:translateY(-2px); box-shadow:0 9px 20px rgba(31,159,214,.4);}
+.btn.sec{background:var(--surf); color:var(--blue-d); border:2px solid #cfe9f6;}
+.btn.sec:hover{border-color:var(--blue);}
+/* hero shot */
+.shot{position:relative;}
+.shot .frame{background:var(--surf); border-radius:20px; padding:10px; box-shadow:var(--sh); border:1px solid var(--line);}
+.shot .frame img{border-radius:12px;}
+.shot .float{position:absolute; font-family:var(--hf); font-weight:700; font-size:13px; background:var(--surf); border-radius:999px; padding:8px 15px; box-shadow:var(--sh-sm); display:flex; align-items:center; gap:8px; border:1px solid var(--line);}
+.shot .float .d{width:9px; height:9px; border-radius:50%;}
+.shot .f1{top:-16px; left:-14px;} .shot .f1 .d{background:var(--pink);}
+.shot .f2{bottom:36px; left:-26px;} .shot .f2 .d{background:var(--orange);}
+.shot .f3{bottom:-16px; right:-10px;} .shot .f3 .d{background:var(--blue);}
+@media(max-width:860px){ .hero-in{grid-template-columns:1fr; gap:34px; padding:44px 0 40px;} .shot .f2{left:-8px;} }
+
+/* ===== wave divider ===== */
+.wave{display:block; width:100%; height:44px;}
+
+/* ===== bands ===== */
+.band-y{background:var(--band-y);}
+.band-b{background:var(--band-b);}
+.band-p{background:var(--band-p);}
+
+/* ===== problem cards ===== */
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.p-card{background:var(--surf); border-radius:var(--rad); padding:26px 24px; box-shadow:var(--sh-sm); border:1px solid var(--line);}
+.p-card .ic{width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 0 14px;}
+.p-card:nth-child(1) .ic{background:var(--band-b);} .p-card:nth-child(2) .ic{background:#fdefd6;} .p-card:nth-child(3) .ic{background:var(--band-p);}
+.p-card h3{font-family:var(--hf); font-weight:800; font-size:18.5px; margin:0 0 8px;}
+.p-card p{margin:0; font-size:15.5px; color:#54545c; line-height:1.8;}
+@media(max-width:820px){ .grid{grid-template-columns:1fr;} }
+
+/* ===== key features ===== */
+.kf{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; margin:0 0 54px;}
+.kf:last-child{margin-bottom:0;}
+.kf.rev .kf-img{order:2;}
+.kf-img{background:var(--surf); border-radius:20px; padding:9px; box-shadow:var(--sh); border:1px solid var(--line);}
+.kf-img img{border-radius:12px;}
+.kf-num{font-family:var(--hf); font-weight:800; font-size:15px; color:#fff; width:34px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; margin:0 0 12px;}
+.kf:nth-child(1) .kf-num{background:var(--pink);} .kf:nth-child(2) .kf-num{background:var(--orange);} .kf:nth-child(3) .kf-num{background:var(--blue);}
+.kf h3{font-family:var(--hf); font-weight:800; font-size:clamp(21px,2.6vw,25px); margin:0 0 12px; line-height:1.4;}
+.kf p{font-size:16.5px; line-height:1.9; color:#4a4a52; margin:0 0 12px;}
+.kf .mini{display:flex; flex-wrap:wrap; gap:8px;}
+.kf .mini span{font-family:var(--hf); font-weight:700; font-size:13px; color:#55555d; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:5px 12px;}
+@media(max-width:860px){ .kf{grid-template-columns:1fr; gap:22px;} .kf.rev .kf-img{order:0;} }
+
+/* ===== count strip ===== */
+.counts{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px; max-width:760px; margin-left:auto; margin-right:auto;}
+.count{text-align:center; background:var(--surf); border-radius:var(--rad); padding:24px 16px; box-shadow:var(--sh-sm); border:1px solid var(--line);}
+.count .n{font-family:var(--hf); font-weight:800; font-size:38px; line-height:1;}
+.count:nth-child(1) .n{color:var(--blue);} .count:nth-child(2) .n{color:var(--orange);} .count:nth-child(3) .n{color:var(--pink);} .count:nth-child(4) .n{color:var(--blue);}
+.count .l{font-size:14px; color:var(--ink-2); margin-top:8px; font-weight:500;}
+@media(max-width:680px){ .counts{grid-template-columns:1fr 1fr;} }
+
+/* ===== menus ===== */
+.menus{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+.m-card{background:var(--surf); border-radius:var(--rad); padding:20px 20px; box-shadow:var(--sh-sm); border:1px solid var(--line); display:flex; gap:14px; align-items:flex-start;}
+.m-card .no{font-family:var(--hf); font-weight:800; font-size:15px; color:#fff; min-width:32px; height:32px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center;}
+.m-card:nth-child(3n+1) .no{background:var(--blue);} .m-card:nth-child(3n+2) .no{background:var(--orange);} .m-card:nth-child(3n) .no{background:var(--pink);}
+.m-card h4{font-family:var(--hf); font-weight:800; font-size:16.5px; margin:0 0 3px;}
+.m-card p{margin:0; font-size:14px; color:#57575f; line-height:1.7;}
+.m-more{margin-top:22px; background:var(--surf); border-radius:var(--rad); padding:22px 24px; box-shadow:var(--sh-sm); border:1px solid var(--line);}
+.m-more h4{font-family:var(--hf); font-weight:800; font-size:17px; margin:0 0 8px;}
+.m-more .row{display:flex; flex-wrap:wrap; gap:10px;}
+.m-more .row span{font-family:var(--hf); font-weight:700; font-size:14px; background:var(--band-y); border-radius:999px; padding:6px 14px; color:#7a5a1c;}
+@media(max-width:820px){ .menus{grid-template-columns:1fr;} }
+
+/* ===== gallery ===== */
+.gal{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px;}
+.gal figure{margin:0; background:var(--surf); border-radius:14px; padding:8px; box-shadow:var(--sh-sm); border:1px solid var(--line);}
+.gal img{border-radius:9px;}
+.gal figcaption{font-family:var(--hf); font-weight:700; font-size:13.5px; color:#57575f; text-align:center; padding:9px 4px 4px;}
+@media(max-width:820px){ .gal{grid-template-columns:1fr 1fr;} }
+@media(max-width:520px){ .gal{grid-template-columns:1fr;} }
+
+/* ===== flow ===== */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+.step{background:var(--surf); border-radius:var(--rad); padding:24px 20px; box-shadow:var(--sh-sm); border:1px solid var(--line); position:relative;}
+.step .s{font-family:var(--hf); font-weight:800; font-size:14px; color:#fff; background:var(--blue); width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; margin:0 0 12px;}
+.step:nth-child(2) .s{background:var(--orange);} .step:nth-child(3) .s{background:var(--pink);} .step:nth-child(4) .s{background:var(--blue);}
+.step h4{font-family:var(--hf); font-weight:800; font-size:16.5px; margin:0 0 6px;}
+.step p{margin:0; font-size:14.5px; color:#57575f; line-height:1.7;}
+@media(max-width:820px){ .steps{grid-template-columns:1fr 1fr;} }
+@media(max-width:520px){ .steps{grid-template-columns:1fr;} }
+
+/* ===== features checklist ===== */
+.feat{display:grid; grid-template-columns:1fr 1fr; gap:14px 34px;}
+.feat .it{display:flex; gap:13px; align-items:flex-start; padding:6px 0;}
+.feat .ck{min-width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; margin-top:2px;}
+.feat .it:nth-child(3n+2) .ck{background:var(--orange);} .feat .it:nth-child(3n) .ck{background:var(--pink);}
+.feat .it b{font-family:var(--hf); font-weight:800; font-size:16px;}
+.feat .it span{display:block; font-size:14.5px; color:#57575f; line-height:1.7;}
+@media(max-width:760px){ .feat{grid-template-columns:1fr;} }
+
+/* ===== spec ===== */
+.tw{overflow-x:auto;}
+table{width:100%; border-collapse:collapse; background:var(--surf); border-radius:var(--rad); overflow:hidden; box-shadow:var(--sh-sm); border:1px solid var(--line);}
+th,td{padding:13px 18px; text-align:left; font-size:15.5px; border-bottom:1px solid var(--line);}
+tbody tr:last-child th, tbody tr:last-child td{border-bottom:none;}
+tbody th{font-family:var(--hf); font-weight:800; white-space:nowrap; width:34%; color:var(--ink); background:var(--band-y);}
+code{font-family:"SFMono-Regular",Consolas,monospace; font-size:14px; background:#00000009; border:1px solid var(--line); border-radius:5px; padding:1px 6px;}
+
+/* ===== about ===== */
+.about-box{background:var(--surf); border-radius:20px; padding:34px 34px; box-shadow:var(--sh-sm); border:1px solid var(--line); text-align:center;}
+.about-box .logo{display:inline-flex; gap:5px; margin:0 0 16px;}
+.about-box .logo i{width:14px; height:28px; border-radius:6px; display:block;}
+.about-box .logo i:nth-child(1){background:var(--blue);} .about-box .logo i:nth-child(2){background:var(--orange);} .about-box .logo i:nth-child(3){background:var(--pink);}
+.about-box h2{margin:0 0 12px;}
+.about-box p{font-size:16px; color:#4a4a52; line-height:1.9; max-width:60ch; margin:0 auto 8px;}
+.about-box .contact{font-size:15px; color:var(--ink-2); margin-top:14px;}
+@media(max-width:600px){ .about-box{padding:26px 22px;} }
+
+/* ===== footer ===== */
+footer{background:#2b2b33; color:#c8c8cf; padding:34px 0 40px; text-align:center;}
+footer .fl{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-bottom:14px;}
+footer a{color:#9fd7ef; font-family:var(--hf); font-weight:700; font-size:14px; text-decoration:none;}
+footer p{margin:6px 0; font-size:13.5px; color:#9a9aa4; line-height:1.7;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a class="brand" href="#top"><span class="mk"><i></i><i></i><i></i></span>Nihongo Voice Check</a>
+    <ul>
+      <li><a class="n" href="#features">特長</a></li>
+      <li><a class="n" href="#menus">学習メニュー</a></li>
+      <li><a class="n" href="#flow">使い方</a></li>
+      <li><a class="n" href="#spec">仕様</a></li>
+      <li><a class="n" href="#about">制作</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============ hero ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <p class="app-title"><span class="flag">🇯🇵</span><span class="flag">🇰🇭</span> Cambodia Nihongo Voice Check</p>
+      <h1>カンボジア人スタッフのための、<br>日本語発音れんしゅうアプリ。</h1>
+      <p class="bilingual"><span class="km">កាត់សំឡេងភាសាជប៉ុន</span>日本語発音練習</p>
+      <p class="def">日本語とクメール語を画面に併記し、<strong>各文字にクメール文字の発音表記（当て字）</strong>を付けて練習できます。ネイティブ音声のお手本を聞き、マイクで録音して、波形と再生で自分の声を確認できます。</p>
+      <p class="extra">はつおん測定モードでは、全ひらがなをグループごとに録音していきます。オフラインでも使え、録音はローカルに保存して次回起動時に同期します。</p>
+      <div class="chips">
+        <span class="chip"><span class="d b"></span>クメール当て字</span>
+        <span class="chip"><span class="d o"></span>お手本＋録音</span>
+        <span class="chip"><span class="d p"></span>オフライン対応</span>
+      </div>
+      <div class="cta">
+        <a class="btn pri" href="#features">アプリの中身を見る</a>
+        <a class="btn sec" href="#menus">学習メニュー</a>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="frame">
+        <img src="assets/screenshots/tango_record.png" alt="単語発音チャレンジの録音画面。「こんにちは」に各文字のクメール当て字が並び、録音ボタンがある">
+      </div>
+      <span class="float f1"><span class="d"></span>クメール当て字つき</span>
+      <span class="float f2"><span class="d"></span>ひらがな1文字ずつ</span>
+      <span class="float f3"><span class="d"></span>マイクで録音</span>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0,22 C240,44 480,0 720,18 C960,36 1200,6 1440,22 L1440,44 L0,44 Z" fill="#fff6df"></path></svg>
+
+<!-- ============ なぜこの形か ============ -->
+<section class="band-y" id="why" style="padding-top:24px;">
+  <div class="wrap">
+    <span class="lead-lbl o">どうしてこの形？</span>
+    <h2>「文字が読める」と「正しく言える」は、<span class="hl">べつのこと</span>。</h2>
+    <p class="sub">このアプリは、その差を埋めるために作った練習道具です。実績の数字ではなく、設計の前提を書いておきます。</p>
+    <div class="grid">
+      <div class="p-card">
+        <div class="ic">🗣️</div>
+        <h3>発音は文字だけでは伝わりにくい</h3>
+        <p>ひらがなを覚えても、音として正しく出せるとは限りません。母語の文字で「どう読むか」が分かることが、読み方の手がかりになります。</p>
+      </div>
+      <div class="p-card">
+        <div class="ic">🎧</div>
+        <h3>自分の声は、聞き返して気づく</h3>
+        <p>録音して聞き直し、波形で見ることで、耳と目の両方で発音を確認できます。その場で何度でも録り直せます。</p>
+      </div>
+      <div class="p-card">
+        <div class="ic">📶</div>
+        <h3>ネットが常に使えるとは限らない</h3>
+        <p>業務の端末はオフラインのこともあります。録音は送信できないときローカルに保存し、次回起動時に自動で同期します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 主要3機能 ============ -->
+<section id="features">
+  <div class="wrap">
+    <span class="lead-lbl">3つの特長</span>
+    <h2>母語で読んで、お手本を聞いて、<span class="hl">録音する</span>。</h2>
+    <p class="sub">このアプリの中心にある3つのしくみです。すべて実際の画面です（表示上の名前・顔は加工しています）。</p>
+
+    <div class="kf">
+      <div class="kf-img"><img src="assets/screenshots/tango_record.png" alt="こんにちは の各文字にクメール当て字が付き、ひらがなが1文字ずつ分解表示された画面"></div>
+      <div>
+        <span class="kf-num">1</span>
+        <h3>クメール当て字で、読み方が分かる</h3>
+        <p>日本語の一文字ずつに、クメール文字の発音表記を付けて表示します。単語のクメール語訳も表示され、意味と読み方を同時に確認できます。ローマ字併記にも対応。</p>
+        <div class="mini"><span>ひらがな→クメール表記</span><span>クメール語の意味</span><span>ローマ字併記</span></div>
+      </div>
+    </div>
+
+    <div class="kf rev">
+      <div class="kf-img"><img src="assets/screenshots/measure.png" alt="発音練習の画面。あいうえおの大きな表示とフォントサイズ調整スライダー、赤い録音ボタン"></div>
+      <div>
+        <span class="kf-num">2</span>
+        <h3>お手本を聞いて、録音して、聞き返す</h3>
+        <p>単語発音チャレンジやアニメでは、ネイティブ音声（TTS）でお手本を読み上げます。マイクで録音して再生・削除でき、録音中は音声をリアルタイムに波形表示。文字サイズはスライダーで調整できます。</p>
+        <div class="mini"><span>お手本の読み上げ</span><span>録音・再生・波形</span><span>文字サイズ調整</span></div>
+      </div>
+    </div>
+
+    <div class="kf">
+      <div class="kf-img"><img src="assets/screenshots/measure_submenu.png" alt="はつおん測定のグループ選択画面。ひらがな・カタカナ、濁音+拗音、小さいっ+ー など7グループ"></div>
+      <div>
+        <span class="kf-num">3</span>
+        <h3>はつおん測定モードで、もれなく録音</h3>
+        <p>全ひらがなを、グループごとに順番に録音していくモードです。ひらがな・カタカナから、濁音＋拗音、小さい「っ」＋「ー」、外来語表記、業務で使う語彙まで、7つのグループ。苦手や抜けをつくらず、ひととおり録れます。</p>
+        <div class="mini"><span>全ひらがな</span><span>7グループ</span><span>順番に録音</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 収録数 ============ -->
+<section class="band-b" id="counts" style="padding:44px 0;">
+  <div class="wrap">
+    <div class="counts">
+      <div class="count"><div class="n">5</div><div class="l">学習メニュー</div></div>
+      <div class="count"><div class="n">9</div><div class="l">単語カテゴリ</div></div>
+      <div class="count"><div class="n">7</div><div class="l">測定グループ</div></div>
+    </div>
+    <p class="note" style="text-align:center; margin-top:14px;">※ 数字は現在使える練習内容の件数です（利用者数などの実績値ではありません）。</p>
+  </div>
+</section>
+
+<!-- ============ 学習メニュー ============ -->
+<section id="menus">
+  <div class="wrap">
+    <span class="lead-lbl p">学習メニュー</span>
+    <h2><span class="km">សូមជ្រើសរើស</span> — <span class="hl">えらんで</span>練習</h2>
+    <p class="sub">単語から会話、発音の測定モードまで。目的に合わせてメニューを選べます。</p>
+    <div class="menus">
+      <div class="m-card"><span class="no">1</span><div><h4>はつおん測定モード</h4><p>全ひらがなを、7つのグループに分けて順番に録音していきます。苦手や抜けをなくす練習。</p></div></div>
+      <div class="m-card"><span class="no">2</span><div><h4>単語発音チャレンジ</h4><p>やさい・たべもの・いろ・どうぶつ・からだ など、9カテゴリの単語をイラスト付きで練習。</p></div></div>
+      <div class="m-card"><span class="no">3</span><div><h4>会話マスター</h4><p>田舎・学校・しごとの場面で、役を選んで会話のやりとりを練習します。</p></div></div>
+      <div class="m-card"><span class="no">4</span><div><h4>スピードマスター</h4><p>スピードあいうえお・早口言葉。あ行〜な行を素早く読む練習です。</p></div></div>
+      <div class="m-card"><span class="no">5</span><div><h4>アニメ</h4><p>好きなアニメの作品名（ONE PIECE・鬼滅の刃 など）で発音を練習します。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 画面ギャラリー ============ -->
+<section class="band-p" id="screens">
+  <div class="wrap">
+    <span class="lead-lbl p">画面</span>
+    <h2>実際に、こんな画面です。</h2>
+    <p class="sub">Windows 版の画面です。表示上の名前・顔は個人が特定されないよう加工しています。</p>
+    <div class="gal">
+      <figure><img src="assets/screenshots/login.png" alt="ログイン画面"><figcaption>ログイン（ゲストでも開始可）</figcaption></figure>
+      <figure><img src="assets/screenshots/tango.png" alt="単語発音チャレンジのカテゴリ選択"><figcaption>単語のカテゴリ選択</figcaption></figure>
+      <figure><img src="assets/screenshots/measure.png" alt="はつおん測定の画面"><figcaption>はつおん測定</figcaption></figure>
+      <figure><img src="assets/screenshots/measure_submenu.png" alt="はつおん測定のグループ選択"><figcaption>測定グループを選ぶ</figcaption></figure>
+      <figure><img src="assets/screenshots/conversation.png" alt="会話マスターの画面"><figcaption>会話マスター</figcaption></figure>
+      <figure><img src="assets/screenshots/anime.png" alt="アニメ名の発音練習"><figcaption>アニメの名前で練習</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 使い方 ============ -->
+<section id="flow">
+  <div class="wrap">
+    <span class="lead-lbl">使い方</span>
+    <h2>4ステップで、すぐに練習。</h2>
+    <p class="sub">むずかしい設定はありません。ログインしなくても、ゲストで始められます。</p>
+    <div class="steps">
+      <div class="step"><span class="s">1</span><h4>ログイン / ゲスト</h4><p>IDでログイン、または名前を入れてゲストで開始します。</p></div>
+      <div class="step"><span class="s">2</span><h4>メニューを選ぶ</h4><p>学習メニューから、練習したいものを選びます。</p></div>
+      <div class="step"><span class="s">3</span><h4>当て字を見て録音</h4><p>クメール当て字を見ながら発音し、マイクで録音します。</p></div>
+      <div class="step"><span class="s">4</span><h4>測定でひととおり</h4><p>はつおん測定モードで、全ひらがなをもれなく録音します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 機能チェックリスト ============ -->
+<section class="band-y" id="functions">
+  <div class="wrap">
+    <span class="lead-lbl o">できること</span>
+    <h2>学習を支える、こまかな機能。</h2>
+    <div class="feat" style="margin-top:20px;">
+      <div class="it"><span class="ck">✓</span><div><b>クメール当て字・意味</b><span>各文字の発音表記と、単語のクメール語訳（2表現）を表示。</span></div></div>
+      <div class="it"><span class="ck">✓</span><div><b>録音・再生・削除</b><span>マイクで録音して聞き直し、いらない録音は消せます。</span></div></div>
+      <div class="it"><span class="ck">✓</span><div><b>リアルタイム波形</b><span>録音中の声を波形でビジュアライズします。</span></div></div>
+      <div class="it"><span class="ck">✓</span><div><b>Webカメラ（Windows）</b><span>口の動きを確認・撮影・動画録画ができます。</span></div></div>
+      <div class="it"><span class="ck">✓</span><div><b>五十音対照表</b><span>全ひらがな＋クメール文字の対応表を確認できます。</span></div></div>
+      <div class="it"><span class="ck">✓</span><div><b>文字サイズ調整</b><span>日本語・ローマ字・クメールの大きさをスライダーで変更。</span></div></div>
+      <div class="it"><span class="ck">✓</span><div><b>ダーク / ライト</b><span>画面右上のトグルでテーマを切り替えられます。</span></div></div>
+      <div class="it"><span class="ck">✓</span><div><b>オフライン対応</b><span>送信できないときはローカルに保存し、次回起動時に自動で同期。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 仕様 ============ -->
+<section id="spec">
+  <div class="wrap">
+    <span class="lead-lbl">仕様</span>
+    <h2>技術のこと。</h2>
+    <div class="tw" style="margin-top:8px;">
+      <table>
+        <tbody>
+          <tr><th>対応OS</th><td>Windows / macOS（配布は Windows 版が本番）</td></tr>
+          <tr><th>形式</th><td>デスクトップアプリ（Electron 41.x）</td></tr>
+          <tr><th>録音・再生</th><td>マイク録音、再生・削除、リアルタイム波形表示、ネイティブ音声（TTS）の読み上げ</td></tr>
+          <tr><th>データ同期</th><td>AWS にデータを保存・同期（接続時のみ）</td></tr>
+          <tr><th>言語</th><td>日本語＋クメール語 併記</td></tr>
+          <tr><th>ライセンス</th><td>MIT</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 制作 ============ -->
+<section class="band-b" id="about">
+  <div class="wrap">
+    <div class="about-box">
+      <span class="logo"><i></i><i></i><i></i></span>
+      <h2>GridJapan が制作しました。</h2>
+      <p>Cambodia Nihongo Voice Check は、GridJapan Co., Ltd. が制作した、カンボジア人スタッフ向けの日本語発音練習アプリです。このページはアプリの機能を紹介するショーケースです。</p>
+      <p class="contact">お問い合わせ: <a href="mailto:tobisako@gridworld.co">tobisako@gridworld.co</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="font-family:var(--hf); font-weight:700; color:#e6e6ea; font-size:15px;">Cambodia Nihongo Voice Check</p>
+    <p>掲載している画面は、個人が特定されないよう表示名・顔を加工しています。</p>
+    <p>© 2026 GridJapan Co., Ltd.</p>
+  </div>
+</footer>
+
+</body>
+</html>
